@@ -3,8 +3,12 @@
 #!category=Paga
 
 [MITM]
-hostname = %APPEND% www.mypaga.com
+hostname = %APPEND% www.mypaga.com, consumer-backend.paga.com
 
 [Script]
 # 替换响应
 res=type=http-response,pattern=https://www.mypaga.com/paga-webservices/customer-mobile/secured/getUserData/v3,script-path=https://raw.githubusercontent.com/MarsHou/QuantumultX/refs/heads/main/Paga/card.js,requires-body=1
+
+feature-flag=type=http-response,pattern=^https://consumer-backend\.paga\.com/api/feature-flag/?(?:\?.*)?$,script-path=https://raw.githubusercontent.com/MarsHou/QuantumultX/refs/heads/main/Paga/feature-flag.js,requires-body=1
+
+shortcuts=type=http-response,pattern=^https://www\.mypaga\.com/paga-webservices/customer-mobile/sfsecured/getShortcuts/v1/?(?:\?.*)?$,script-path=https://raw.githubusercontent.com/MarsHou/QuantumultX/refs/heads/main/Paga/shortcuts.js,requires-body=1
